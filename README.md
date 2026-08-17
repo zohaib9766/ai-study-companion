@@ -25,6 +25,35 @@ StudyAI is a full-stack AI application that lets you **upload any document** and
 
 > Built with MERN Stack + Groq LLM + Pinecone Vector Database
 
+
+## 📸 Screenshots
+
+<table>
+  <tr>
+    <td><strong>🏠 Home Page</strong></td>
+    <td><strong>📊 Dashboard</strong></td>
+  </tr>
+  <tr>
+    <td><img src="screenshots/1.png" width="100%"></td>
+    <td><img src="screenshots/2.png" width="100%"></td>
+  </tr>
+  <tr>
+    <td><strong>💬 AI Document Chat</strong></td>
+    <td><strong>📝 AI-Generated Quiz</strong></td>
+  </tr>
+  <tr>
+    <td><img src="screenshots/3.png" width="100%"></td>
+    <td><img src="screenshots/4.png" width="100%"></td>
+  </tr>
+  <tr>
+    <td colspan="2"><strong>📈 Quiz Results & Answer Review</strong></td>
+  </tr>
+  <tr>
+    <td colspan="2"><img src="screenshots/5.png" width="100%"></td>
+  </tr>
+</table>
+
+---
 ---
 
 ## ✨ Key Features
