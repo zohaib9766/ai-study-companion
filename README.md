@@ -1,120 +1,156 @@
-# StudyAI — AI-Powered Study Companion
+<div align="center">
 
-An intelligent study assistant that transforms your documents into interactive learning experiences using RAG (Retrieval-Augmented Generation) architecture.
+# 📚 StudyAI — AI-Powered Study Companion
 
-## 🚀 Live Demo
-> Coming soon (deployment in progress)
+### Transform your documents into an interactive learning experience
 
-## ✨ Features
+[![Node.js](https://img.shields.io/badge/Node.js-18+-339933?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org)
+[![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=black)](https://reactjs.org)
+[![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47A248?style=flat-square&logo=mongodb&logoColor=white)](https://mongodb.com)
+[![Groq](https://img.shields.io/badge/Groq-LLM-F55036?style=flat-square)](https://groq.com)
+[![Pinecone](https://img.shields.io/badge/Pinecone-Vector_DB-000000?style=flat-square)](https://pinecone.io)
 
-- **📄 Document Upload** — PDF, Word, Excel, PowerPoint, HTML support with OCR for scanned documents
-- **💬 RAG-based Chat** — Ask questions about your document, AI answers only from the content
-- **🃏 AI Flashcards** — Auto-generated flashcards from key concepts with unlimited generation
-- **📝 Smart Quiz** — MCQ quizzes with scoring, answer review, and weak topic analysis
-- **📊 Progress Tracking** — Quiz history saved per document
-- **💾 Chat History** — Multiple conversations per document, all saved to database
-- **🔐 Authentication** — JWT-based secure login and registration
+</div>
+
+---
+
+## 🎯 What is StudyAI?
+
+StudyAI is a full-stack AI application that lets you **upload any document** and instantly:
+
+- 💬 **Chat with it** using RAG (Retrieval-Augmented Generation)
+- 🃏 **Generate flashcards** from key concepts
+- 📝 **Take AI-generated quizzes** with instant feedback
+- 📊 **Track your progress** over time
+
+> Built with MERN Stack + Groq LLM + Pinecone Vector Database
+
+---
+
+## ✨ Key Features
+
+| Feature | Description |
+|---------|-------------|
+| 📄 **Multi-format Upload** | PDF, Word, Excel, PowerPoint, HTML — with OCR for scanned docs |
+| 💬 **RAG Chat** | AI answers questions strictly from your document content |
+| 🃏 **Auto Flashcards** | Unlimited AI-generated flashcards with flip animation |
+| 📝 **Smart Quiz** | MCQ quizzes with answer review & weak topic analysis |
+| 💾 **Chat History** | Multiple saved conversations per document |
+| 📊 **Quiz History** | Track your scores over time |
+| 🔐 **Secure Auth** | JWT-based authentication |
+
+---
 
 ## 🛠️ Tech Stack
 
-### Frontend
-- React (Vite)
-- React Router DOM
-- TanStack React Query
-- Axios
+```
+Frontend          Backend           AI / ML
+─────────         ────────          ───────
+React (Vite)      Node.js           Groq LLM (Llama 3.3 70B)
+React Router      Express.js        Hugging Face Embeddings
+TanStack Query    MongoDB Atlas     Pinecone Vector DB
+Axios             Mongoose          Tesseract.js (OCR)
+                  JWT Auth
+                  Multer
+```
 
-### Backend
-- Node.js + Express
-- MongoDB + Mongoose
-- JWT Authentication
-- Multer (file upload)
+---
 
-### AI / ML
-- Groq LLM (Llama 3.3 70B) — chat, flashcards, quiz generation
-- Hugging Face Embeddings (all-MiniLM-L6-v2)
-- Pinecone Vector Database
-- Tesseract.js — OCR for scanned PDFs
-
-## 📁 Project Structure
-
-ai-study-companion/
-├── backend/
-│ ├── models/ # MongoDB schemas (User, Document, QuizResult, ChatHistory)
-│ ├── routes/ # API endpoints (auth, documents, chat, flashcards, quiz)
-│ ├── services/ # AI, embeddings, vector DB, PDF parser
-│ ├── middleware/ # Auth (JWT), file upload (Multer)
-│ └── index.js # Entry point
-└── frontend/
-└── src/
-├── components/ # Chat, Flashcard, Quiz, Upload, Navbar
-├── pages/ # Home, Login, Register, Dashboard, Study
-└── api/ # Axios API calls
-
-
-
-## ⚙️ Setup & Installation
+## 🚀 Getting Started
 
 ### Prerequisites
 - Node.js v18+
-- MongoDB Atlas account
-- Groq API key (free at groq.com)
-- Hugging Face API key (free at huggingface.co)
-- Pinecone account (free tier at pinecone.io)
+- Accounts: [MongoDB Atlas](https://mongodb.com/cloud/atlas) · [Groq](https://groq.com) · [Hugging Face](https://huggingface.co) · [Pinecone](https://pinecone.io)
 
-### Backend Setup
+### 1. Clone the repo
+```bash
+git clone https://github.com/zohaib9766/ai-study-companion.git
+cd ai-study-companion
+```
 
+### 2. Backend Setup
 ```bash
 cd backend
 npm install
 ```
 
-Create `backend/.env` file:
+Create `backend/.env`:
+```env
 PORT=5000
-MONGODB_URI=your_mongodb_uri
-GROQ_API_KEY=your_groq_key
-HF_API_KEY=your_huggingface_key
-PINECONE_API_KEY=your_pinecone_key
+MONGODB_URI=your_mongodb_connection_string
+GROQ_API_KEY=your_groq_api_key
+HF_API_KEY=your_huggingface_api_key
+PINECONE_API_KEY=your_pinecone_api_key
 PINECONE_INDEX=study-companion
-JWT_SECRET=your_random_secret_string
-
+JWT_SECRET=your_random_secret
+```
 
 ```bash
 npm run dev
 ```
 
-### Frontend Setup
-
+### 3. Frontend Setup
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
 
-Open `http://localhost:5173`
+Open **http://localhost:5173** 🎉
 
-## 🔑 API Endpoints
+---
+
+## 📡 API Reference
+
+<details>
+<summary>Click to expand</summary>
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/auth/register | Register new user |
-| POST | /api/auth/login | Login user |
-| POST | /api/documents/upload | Upload & process document |
-| GET | /api/documents | Get all user documents |
-| DELETE | /api/documents/:id | Delete document |
-| POST | /api/chat/:documentId | Chat with document |
-| GET | /api/chat/history/:documentId | Get conversation list |
-| GET | /api/chat/conversation/:id | Get single conversation |
-| DELETE | /api/chat/conversation/:id | Delete conversation |
-| GET | /api/flashcards/:documentId | Generate flashcards |
-| GET | /api/quiz/generate/:documentId | Generate MCQ quiz |
-| POST | /api/quiz/result/:documentId | Submit quiz answers |
-| GET | /api/quiz/history/:documentId | Get quiz history |
+| `POST` | `/api/auth/register` | Register new user |
+| `POST` | `/api/auth/login` | Login user |
+| `POST` | `/api/documents/upload` | Upload & process document |
+| `GET` | `/api/documents` | Get all user documents |
+| `DELETE` | `/api/documents/:id` | Delete document |
+| `POST` | `/api/chat/:documentId` | Chat with document |
+| `GET` | `/api/chat/history/:documentId` | Get conversation list |
+| `GET` | `/api/chat/conversation/:id` | Get single conversation |
+| `DELETE` | `/api/chat/conversation/:id` | Delete conversation |
+| `GET` | `/api/flashcards/:documentId` | Generate flashcards |
+| `GET` | `/api/quiz/generate/:documentId` | Generate MCQ quiz |
+| `POST` | `/api/quiz/result/:documentId` | Submit quiz answers |
+| `GET` | `/api/quiz/history/:documentId` | Get quiz history |
+
+</details>
+
+---
+
+## 📁 Project Structure
+
+```
+ai-study-companion/
+├── backend/
+│   ├── middleware/      # Auth (JWT), File upload (Multer)
+│   ├── models/          # User, Document, QuizResult, ChatHistory
+│   ├── routes/          # auth, documents, chat, flashcards, quiz
+│   ├── services/        # embeddings, llm, pinecone, pdfParser, db
+│   └── index.js
+└── frontend/
+    └── src/
+        ├── api/          # Axios API calls
+        ├── components/   # Chat, Flashcard, Quiz, Upload, Navbar
+        └── pages/        # Home, Login, Register, Dashboard, Study
+```
+
+---
 
 ## 👨‍💻 Author
 
-**Zohaib Khan**
+**Zohaib Khan**  
 Bioinformatics Graduate | Full-Stack Developer | AI/ML Enthusiast
+
+---
 
 ## 📄 License
 
-MIT License
+MIT License — feel free to use and modify
